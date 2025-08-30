@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SpaceX Launch Sites Interactive Map</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <style>
+        #map { height: 500px; width: 100%; }
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+        h1 { text-align: center; color: #333; }
+        .info { background: white; padding: 10px; margin-bottom: 10px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <h1>SpaceX Launch Sites Analysis</h1>
+    <div class="info">
+        <strong>Interactive Map:</strong> Click on markers to see launch statistics for each site.
+        Green markers indicate sites with >95% success rate, orange markers indicate lower success rates.
+    </div>
+    <div id="map"></div>
+
+    <script>
+        // Initialize map centered on US
+        var map = L.map('map').setView([35, -95], 4);
+
+        // Add tile layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Launch site data with coordinates and statistics
+        var launchSites = [
+            {
+                name: "KSC LC 39A",
+                coords: [28.6083, -80.6041],
+                launches: 55,
+                successes: 55,
+                successRate: 100.0,
+                description: "Kennedy Space Center Launch Complex 39A - Primary site for Falcon Heavy and crewed missions"
+            },
+            {
+                name: "CCSFS SLC 40",
+                coords: [28.5622, -80.5773],
+                launches: 99,
+                successes: 97,
+                successRate: 97.98,
+                description: "Cape Canaveral Space Force Station SLC-40 - Primary Falcon 9 launch site"
+            },
+            {
+                name: "VAFB SLC 4E",
+                coords: [34.632, -120.611],
+                launches: 28,
+                successes: 27,
+                successRate: 96.43,
+                description: "Vandenberg Space Force Base SLC-4E - Used for polar and sun-synchronous orbits"
+            },
+            {
+                name: "Kwajalein Atoll",
+                coords: [9.0479, 167.4421],
+                launches: 5,
+                successes: 2,
+                successRate: 40.0,
+                description: "Kwajalein Atoll - Historical Falcon 1 launch site (retired)"
+            }
+        ];
+
+        // Add markers for each launch site
+        launchSites.forEach(function(site) {
+            var color = site.successRate > 95 ? 'green' : 'orange';
+            var marker = L.marker(site.coords).addTo(map);
+
+            var popupContent = `
+                <div style="min-width: 200px;">
+                    <h3 style="margin-top: 0; color: #333;">${site.name}</h3>
+                    <p><strong>Total Launches:</strong> ${site.launches}</p>
+                    <p><strong>Successful:</strong> ${site.successes}</p>
+                    <p><strong>Success Rate:</strong> ${site.successRate}%</p>
+                    <p style="font-style: italic; color: #666;">${site.description}</p>
+                </div>
+            `;
+
+            marker.bindPopup(popupContent);
+        });
+
+        // Add legend
+        var legend = L.control({position: 'bottomright'});
+        legend.onAdd = function (map) {
+            var div = L.DomUtil.create('div', 'info legend');
+            div.innerHTML = `
+                <div style="background: white; padding: 10px; border-radius: 5px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                    <h4 style="margin-top: 0;">Launch Success Rates</h4>
+                    <div><span style="color: green;">●</span> >95% Success Rate</div>
+                    <div><span style="color: orange;">●</span> <95% Success Rate</div>
+                </div>
+            `;
+            return div;
+        };
+        legend.addTo(map);
+    </script>
+</body>
+</html>

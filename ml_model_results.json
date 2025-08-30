@@ -1,0 +1,32 @@
+{
+  "model_comparison": [
+    {
+      "Model": "Random Forest",
+      "Accuracy": 0.9736842105263158
+    },
+    {
+      "Model": "Logistic Regression",
+      "Accuracy": 0.9473684210526315
+    },
+    {
+      "Model": "SVM",
+      "Accuracy": 0.9473684210526315
+    },
+    {
+      "Model": "KNN",
+      "Accuracy": 0.9473684210526315
+    }
+  ],
+  "best_model": "Random Forest",
+  "best_accuracy": 0.9736842105263158,
+  "feature_columns": [
+    "rocket_encoded",
+    "site_encoded",
+    "month",
+    "day_of_year",
+    "year_since_2006",
+    "cumulative_flights",
+    "payload_count",
+    "flight_number"
+  ]
+}
